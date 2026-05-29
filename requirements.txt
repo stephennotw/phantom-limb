@@ -1,0 +1,3 @@
+# Phantom Limb - Deleted Evidence Reconstructor
+# All dependencies are pure Python standard library — no external packages required.
+# The tool works entirely with CSV exports from Eric Zimmerman's tools.
