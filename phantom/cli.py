@@ -2,7 +2,6 @@
 Phantom Limb CLI - Command-line interface for the Deleted Evidence Reconstructor.
 """
 
-import os
 import sys
 import argparse
 from typing import List, Optional

@@ -7,12 +7,10 @@ deletion timeline, and reconstruction gaps.
 import json
 import os
 from datetime import datetime
-from typing import Dict, List, Optional
+from typing import List
 
 from phantom.models import (
     DeletionMethod,
-    EvidenceSource,
-    GapFinding,
     GhostNode,
     NodeType,
     ReconstructionResult,
@@ -34,7 +32,7 @@ class ReportGenerator:
         elif fmt == "both":
             json_path = self._generate_json(timestamp)
             html_path = self._generate_html(timestamp)
-            print(f"  Reports saved to:")
+            print("  Reports saved to:")
             print(f"    HTML: {html_path}")
             print(f"    JSON: {json_path}")
             return html_path

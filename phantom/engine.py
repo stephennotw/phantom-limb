@@ -5,7 +5,7 @@ Orchestrates evidence source loading, ghost tree building, and result generation
 
 import os
 from datetime import datetime
-from typing import Dict, List, Optional
+from typing import List, Optional
 
 from phantom.models import (
     EvidenceRecord,
@@ -79,7 +79,7 @@ class PhantomEngine:
         ]
 
         print(f"\n{'='*60}")
-        print(f"  Phase 1: Loading Evidence Sources")
+        print("  Phase 1: Loading Evidence Sources")
         print(f"{'='*60}")
 
         for name, path, source_class in source_configs:
@@ -116,11 +116,11 @@ class PhantomEngine:
 
         # Phase 2: Build Ghost Tree
         print(f"\n{'='*60}")
-        print(f"  Phase 2: Building Ghost File Tree")
+        print("  Phase 2: Building Ghost File Tree")
         print(f"{'='*60}")
 
         builder = GhostTreeBuilder(verbose=self.verbose)
-        root_nodes = builder.build(all_records)
+        builder.build(all_records)
 
         result.ghost_nodes = builder.nodes
         result.deletion_timeline = builder.deletion_events
@@ -144,7 +144,7 @@ class PhantomEngine:
 
         # Phase 3: Analysis Summary
         print(f"\n{'='*60}")
-        print(f"  Phase 3: Analysis")
+        print("  Phase 3: Analysis")
         print(f"{'='*60}")
 
         self._print_deletion_methods(builder.nodes)
@@ -180,7 +180,7 @@ class PhantomEngine:
         """Print deletion method breakdown."""
         from collections import Counter
         methods = Counter(n.deletion_method.value for n in nodes)
-        print(f"\n  Deletion Methods:")
+        print("\n  Deletion Methods:")
         for method, count in methods.most_common():
             print(f"    {method}: {count}")
 
@@ -192,7 +192,7 @@ class PhantomEngine:
             for src in node.source_types:
                 source_counts[src.value] += 1
 
-        print(f"\n  Evidence Source Coverage:")
+        print("\n  Evidence Source Coverage:")
         for source, count in source_counts.most_common():
             print(f"    {source}: {count} nodes")
 
@@ -207,7 +207,7 @@ class PhantomEngine:
             duration = (result.scan_end - result.scan_start).total_seconds()
 
         print(f"\n{'='*60}")
-        print(f"  RECONSTRUCTION COMPLETE")
+        print("  RECONSTRUCTION COMPLETE")
         print(f"{'='*60}")
         print(f"  Duration: {duration:.1f}s")
         print(f"  Ghost nodes: {len(result.ghost_nodes)}")

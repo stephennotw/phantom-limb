@@ -156,10 +156,6 @@ class LnkSource(BaseSource):
         flags = struct.unpack_from("<I", data, 20)[0]
         has_link_target_id = bool(flags & 0x01)
         has_link_info = bool(flags & 0x02)
-        has_name = bool(flags & 0x04)
-
-        # File attributes at offset 24
-        file_attrs = struct.unpack_from("<I", data, 24)[0]
 
         # Target timestamps
         record.created = filetime_to_datetime(struct.unpack_from("<Q", data, 28)[0])

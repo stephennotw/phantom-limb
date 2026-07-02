@@ -6,7 +6,6 @@ to link recovered content back to ghost nodes.
 
 import csv
 import os
-from datetime import datetime
 from typing import Generator, List, Optional
 
 from phantom.models import EvidenceRecord, EvidenceSource
