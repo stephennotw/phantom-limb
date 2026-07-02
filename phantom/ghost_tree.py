@@ -5,10 +5,9 @@ directory tree of deleted files, with provenance tracking and deduplication.
 """
 
 import hashlib
-import os
 from collections import defaultdict
-from datetime import datetime, timedelta
-from typing import Dict, List, Optional, Set, Tuple
+from datetime import timedelta
+from typing import Dict, List, Optional
 
 from phantom.models import (
     DeletionEvent,
@@ -357,7 +356,7 @@ class GhostTreeBuilder:
             self._gaps.append(GapFinding(
                 description=f"{count} ghost nodes have evidence from only one source",
                 details=[
-                    f"These files could not be cross-referenced across multiple artifacts.",
+                    "These files could not be cross-referenced across multiple artifacts.",
                     f"Single-source nodes: {count}/{len(self._nodes)} ({count*100//max(len(self._nodes),1)}%)",
                 ],
                 severity="low",
@@ -419,8 +418,8 @@ class GhostTreeBuilder:
             self._gaps.append(GapFinding(
                 description=f"{len(no_deletion_ts)} deleted files have no deletion timestamp",
                 details=[
-                    f"Without a deletion timestamp, these files cannot be placed "
-                    f"accurately in the destruction timeline.",
+                    "Without a deletion timestamp, these files cannot be placed "
+                    "accurately in the destruction timeline.",
                 ],
                 severity="low",
                 suggestion=(
